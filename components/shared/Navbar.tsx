@@ -147,10 +147,10 @@ export default function Navbar() {
 
           {/* Desktop CTA */}
           <Link
-            href="/contact"
+            href="/shop"
             className="cta-btn hidden md:block rounded-full px-6 py-3 text-sm font-semibold border btn1"
           >
-            Get Info
+            Shop Now
           </Link>
 
           {/* Mobile Toggle */}

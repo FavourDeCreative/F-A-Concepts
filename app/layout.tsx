@@ -149,7 +149,7 @@ export default function RootLayout({
         {/* =====================================================
             TAWK.TO LIVE CHAT
         ====================================================== */}
-        <Script id="tawk-to" strategy="afterInteractive">
+        {/* <Script id="tawk-to" strategy="afterInteractive">
           {`
             var Tawk_API = Tawk_API || {};
             var Tawk_LoadStart = new Date();
@@ -166,7 +166,7 @@ export default function RootLayout({
               s0.parentNode.insertBefore(s1, s0);
             })();
           `}
-        </Script>
+        </Script> */}
 
         {/* =====================================================
             PROFITABLE RATE CPM - SCRIPT 1
@@ -179,11 +179,11 @@ export default function RootLayout({
         {/* =====================================================
             PROFITABLE RATE CPM - SCRIPT 2
         ====================================================== */}
-        <Script
+        {/* <Script
           src="https://pl31369327.profitableratecpmnetwork.com/feaca5bfe53487c68f07b911fbe322e8/invoke.js"
           strategy="afterInteractive"
           data-cfasync="false"
-        />
+        /> */}
 
         {/* CPM Ad Container */}
         <div id="container-feaca5bfe53487c68f07b911fbe322e8" />
