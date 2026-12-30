@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/posts";
 
-import { client } from "@/lib/sanity.client";
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.faconcepts.com.ng";
@@ -17,11 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   `);
 
-  const posts = await client.fetch(`
-    *[_type=="post"]{
-      "slug": slug.current
-    }
-  `);
+  const posts = await getPosts();
 
   const staticPages = [
     "",
@@ -51,9 +48,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const blogPages = posts.map((post: any) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(),
+  const blogPages = posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug.current}`,
+    lastModified: new Date(post.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

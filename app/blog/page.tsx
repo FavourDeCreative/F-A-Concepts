@@ -4,6 +4,8 @@ import BlogHero from "@/components/blog/Hero";
 import FeaturedPost from "@/components/blog/FeaturedPost";
 import BlogGrid from "@/components/blog/BlogGrid";
 
+export const revalidate = 60;
+  
 export const metadata: Metadata = {
   title: "Automotive Blog",
 

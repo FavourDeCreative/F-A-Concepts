@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { client } from "@/lib/sanity.client";
-import { urlFor } from "@/lib/sanity.image";
-import { postsQuery } from "@/lib/qurries";
+import { getPosts } from "@/lib/posts";
 
 export default async function BlogGrid() {
-  const posts = await client.fetch(postsQuery);
+  const posts = await getPosts();
 
   if (!posts?.length) {
     return (
@@ -33,25 +31,27 @@ export default async function BlogGrid() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {posts.map((post: any) => (
+          {posts.map((post) => (
             <article
               key={post._id}
               className="overflow-hidden rounded-3xl border transition duration-300 hover:-translate-y-2 gd"
             >
               <Link href={`/blog/${post.slug.current}`}>
                 <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={urlFor(post.coverImage).url()}
-                    alt={post.title}
-                    fill
-                    className="object-cover transition duration-500 hover:scale-105"
-                  />
+                  {post.coverImage.url && (
+                    <Image
+                      src={post.coverImage.url}
+                      alt={post.title}
+                      fill
+                      className="object-cover transition duration-500 hover:scale-105"
+                    />
+                  )}
                 </div>
               </Link>
 
               <div className="p-6">
                 <div className="mb-3 flex flex-wrap gap-2">
-                  {post.categories?.map((category: any) => (
+                  {post.categories.map((category) => (
                     <span
                       key={category.title}
                       className="rounded-full border px-3 py-1 text-xs"

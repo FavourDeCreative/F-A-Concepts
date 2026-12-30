@@ -6,7 +6,7 @@ import {
   where,
 } from "firebase/firestore";
 
-import { db } from "./firebase";
+import { db } from "./firebase-admin";
 
 export interface Product {
   id: string;

@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { urlFor } from "@/lib/sanity.image";
-
 interface Props {
   posts: any[];
 }
@@ -22,12 +20,14 @@ export default function RelatedPosts({ posts }: Props) {
             className="group overflow-hidden rounded-[20px] border"
           >
             <div className="relative h-64">
-              <Image
-                src={urlFor(post.coverImage).url()}
-                alt={post.title}
-                fill
-                className="object-cover transition duration-500 group-hover:scale-110"
-              />
+              {post.coverImage?.url && (
+                <Image
+                  src={post.coverImage.url}
+                  alt={post.title}
+                  fill
+                  className="object-cover transition duration-500 group-hover:scale-110"
+                />
+              )}
             </div>
 
             <div className="p-6">

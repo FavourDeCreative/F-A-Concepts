@@ -1,21 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PortableTextComponents } from "@portabletext/react";
-import { urlFor } from "./sanity.image";
 
 export const portableTextComponents: PortableTextComponents = {
   types: {
-    image: ({ value }) => (
-      <div className="my-10">
-        <Image
-          src={urlFor(value).url()}
-          alt={value.alt || ""}
-          width={1200}
-          height={700}
-          className="rounded-2xl w-full h-auto"
-        />
-      </div>
-    ),
+    image: ({ value }) => {
+      const src = value.asset?.url ?? value.url;
+      if (!src) return null;
+
+      return (
+        <div className="my-10">
+          <Image
+            src={src}
+            alt={value.alt || ""}
+            width={1200}
+            height={700}
+            className="rounded-2xl w-full h-auto"
+          />
+        </div>
+      );
+    },
   },
 
   block: {
@@ -36,7 +40,7 @@ export const portableTextComponents: PortableTextComponents = {
     ),
 
     normal: ({ children }) => (
-      <p className="mb-7 text-lg leading-9">{children}</p>
+      <p className="mb-7 whitespace-pre-line text-lg leading-9">{children}</p>
     ),
 
     blockquote: ({ children }) => (
@@ -61,6 +65,8 @@ export const portableTextComponents: PortableTextComponents = {
 
     em: ({ children }) => <em className="italic">{children}</em>,
 
+    underline: ({ children }) => <u>{children}</u>,
+
     link: ({ value, children }) => {
       const target = (value?.href || "").startsWith("http")
         ? "_blank"
@@ -68,7 +74,7 @@ export const portableTextComponents: PortableTextComponents = {
 
       return (
         <Link
-          href={value?.href}
+          href={value?.href || "#"}
           target={target}
           className="text-red-500 underline"
         >

@@ -2,12 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaCalendarAlt, FaUser } from "react-icons/fa";
 
-import { client } from "@/lib/sanity.client";
-import { featuredPostQuery } from "@/lib/qurries";
-import { urlFor } from "@/lib/sanity.image";
+import { getPosts } from "@/lib/posts";
 
 export default async function FeaturedPost() {
-  const post = await client.fetch(featuredPostQuery);
+  const post = (await getPosts()).find((p) => p.featured);
 
   if (!post) return null;
 
@@ -25,18 +23,20 @@ export default async function FeaturedPost() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           {/* Image */}
           <div className="relative h-[500px] overflow-hidden rounded-[20px]">
-            <Image
-              src={urlFor(post.coverImage).url()}
-              alt={post.title}
-              fill
-              priority
-              className="object-cover transition duration-700 hover:scale-105"
-            />
+            {post.coverImage.url && (
+              <Image
+                src={post.coverImage.url}
+                alt={post.title}
+                fill
+                priority
+                className="object-cover transition duration-700 hover:scale-105"
+              />
+            )}
           </div>
 
           {/* Content */}
           <div>
-            {post.categories?.[0] && (
+            {post.categories[0] && (
               <span className="rounded-full border px-4 py-2 text-sm">
                 {post.categories[0].title}
               </span>
