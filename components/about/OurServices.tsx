@@ -16,7 +16,7 @@ export default async function OurServices() {
             OUR SERVICES
           </span>
 
-          <h2 className="mt-6 text-4xl font-bold md:text-5xl">
+          <h2 className="mt-6 text-3xl font-bold sm:text-4xl md:text-5xl">
             Comprehensive Automotive Solutions
           </h2>
 

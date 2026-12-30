@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import gsap from "@/lib/gsap";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { usePathname } from "next/navigation";
 
@@ -33,31 +33,38 @@ export default function Navbar() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".logo", { x: -50, opacity: 0, duration: 1 });
-      gsap.from(".nav-item", {
+      gsap.from('[data-gsap="navbar-logo"]', {
+        x: -50,
+        opacity: 0,
+        duration: 1,
+      });
+      gsap.from('[data-gsap="navbar-item"]', {
         y: -30,
         opacity: 0,
         duration: 0.8,
         stagger: 0.1,
         delay: 0.2,
       });
-      gsap.from(".cta-btn", { x: 50, opacity: 0, duration: 1, delay: 0.4 });
+      gsap.from('[data-gsap="navbar-cta"]', {
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        delay: 0.4,
+      });
     }, navRef);
 
     return () => ctx.revert();
   }, []);
 
   useEffect(() => {
-    if (!sidebarRef.current) return;
-    if (isOpen) {
-      gsap.to(sidebarRef.current, { x: 0, duration: 0.5, ease: "power3.out" });
-    } else {
-      gsap.to(sidebarRef.current, {
-        x: "100%",
-        duration: 0.5,
-        ease: "power3.in",
-      });
-    }
+    const sidebar = sidebarRef.current;
+    if (!sidebar) return;
+
+    const tween = isOpen
+      ? gsap.to(sidebar, { x: 0, duration: 0.5, ease: "power3.out" })
+      : gsap.to(sidebar, { x: "100%", duration: 0.5, ease: "power3.in" });
+
+    return () => tween.kill();
   }, [isOpen]);
 
   // Single scroll listener: handles hero detection + hide-on-scroll-down / show-on-scroll-up
@@ -103,7 +110,7 @@ export default function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 left-0 z-50 w-full px-6 py-4 transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 z-50 w-full px-4 py-2 transition-transform duration-300 ease-in-out md:px-6 md:py-4 ${
           headerHidden ? "-translate-y-full" : "translate-y-0"
         }`}
       >
@@ -115,14 +122,15 @@ export default function Navbar() {
           }`}
         >
           {/* Logo — always red logo */}
-          <div className="logo">
+          <div data-gsap="navbar-logo">
             <Link href="/">
               <Image
                 src="/logo1.png"
                 alt="FAC Logo"
-                width={60}
-                height={30}
+                width={56}
+                height={56}
                 priority
+                className="h-12 w-12 shrink-0 object-contain md:h-14 md:w-14"
               />
             </Link>
           </div>
@@ -130,7 +138,7 @@ export default function Navbar() {
           {/* Desktop Nav */}
           <ul className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <li key={link.name} className="nav-item">
+              <li key={link.name} data-gsap="navbar-item">
                 <Link
                   href={link.href}
                   className={`text-sm font-medium transition-colors duration-300 ${
@@ -146,17 +154,19 @@ export default function Navbar() {
           </ul>
 
           {/* Desktop CTA */}
-          <Link
-            href="/shop"
-            className="cta-btn hidden md:block rounded-full px-6 py-3 text-sm font-semibold border btn1"
-          >
-            Shop Now
-          </Link>
+          <div data-gsap="navbar-cta">
+            <Link
+              href="/shop"
+              className="hidden rounded-full border px-6 py-3 text-sm font-semibold md:block btn1"
+            >
+              Shop Now
+            </Link>
+          </div>
 
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsOpen(true)}
-            className={`md:hidden text-2xl transition-colors duration-300 ${
+            className={`text-xl transition-colors duration-300 md:hidden md:text-2xl ${
               isWhite ? "tt3" : "tt2"
             }`}
           >
@@ -176,7 +186,8 @@ export default function Navbar() {
       {/* Sidebar */}
       <div
         ref={sidebarRef}
-        className="fixed top-0 right-0 z-[60] h-screen w-[280px] translate-x-full border-l backdrop-blur-lg bg-black/80"
+        className="fixed top-0 right-0 z-[60] h-dvh w-[280px] overflow-y-auto border-l bg-black/80 backdrop-blur-lg"
+        style={{ transform: "translateX(100%)" }}
       >
         <div className="flex items-center justify-between p-6">
           <h2 className="text-lg font-semibold text-white">Menu</h2>

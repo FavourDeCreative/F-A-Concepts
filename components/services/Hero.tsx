@@ -1,24 +1,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 
 export default function ServicesHero() {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".hero-title", {
+      gsap.from('[data-gsap="services-hero-title"]', {
         y: 50,
         opacity: 0,
         duration: 1,
+        scrollTrigger: revealOnScroll(heroRef.current),
       });
 
-      gsap.from(".hero-text", {
+      gsap.from('[data-gsap="services-hero-text"]', {
         y: 30,
         opacity: 0,
         delay: 0.2,
         duration: 1,
+        scrollTrigger: revealOnScroll(heroRef.current),
       });
     }, heroRef);
 
@@ -28,7 +30,8 @@ export default function ServicesHero() {
   return (
     <section
       ref={heroRef}
-      className="relative flex h-[55vh] items-center justify-center overflow-hidden" id="hero"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden lg:min-h-[55vh]"
+      id="hero"
     >
       {/* Background */}
 
@@ -44,12 +47,18 @@ export default function ServicesHero() {
 
       {/* Content */}
 
-      <div className="relative z-10 max-w-4xl px-6 text-center">
-        <h1 className="hero-title text-5xl font-bold md:text-6xl txt2">
+      <div className="relative z-10 max-w-4xl px-4 py-24 text-center sm:px-6 lg:py-0">
+        <h1
+          data-gsap="services-hero-title"
+          className="text-4xl font-bold sm:text-5xl md:text-6xl txt2"
+        >
           Our Services
         </h1>
 
-        <p className="hero-text mx-auto mt-6 max-w-2xl text-lg">
+        <p
+          data-gsap="services-hero-text"
+          className="mx-auto mt-5 max-w-2xl text-base text-gray-200 sm:mt-6 sm:text-lg"
+        >
           We provide premium automotive diagnostics, repairs, infotainment
           installations and vehicle upgrades designed to enhance performance,
           comfort and style.

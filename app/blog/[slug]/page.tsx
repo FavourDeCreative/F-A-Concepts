@@ -35,14 +35,14 @@ export default async function BlogPostPage({ params }: Props) {
   const readingTime = Math.max(1, Math.ceil(words / 200));
 
   return (
-    <main className="py-32">
+    <main className="pb-16 pt-24 md:py-32">
       <div className="mx-auto max-w-5xl px-6">
         <nav className="mb-10 flex flex-wrap items-center gap-2 text-sm opacity-70">
           <Link href="/">Home</Link>
           <FaChevronRight size={10} />
           <Link href="/blog">Blog</Link>
           <FaChevronRight size={10} />
-          <span className="font-semibold">{post.title}</span>
+          <span className="min-w-0 break-words font-semibold">{post.title}</span>
         </nav>
 
         <div className="mb-6 flex flex-wrap gap-3">
@@ -53,9 +53,15 @@ export default async function BlogPostPage({ params }: Props) {
           ))}
         </div>
 
-        <h1 className="text-5xl font-bold leading-tight md:text-6xl">{post.title}</h1>
+        <h1 className="break-words text-3xl font-bold leading-tight sm:text-4xl md:text-6xl">
+          {post.title}
+        </h1>
 
-        {post.excerpt && <p className="mt-8 text-xl opacity-80">{post.excerpt}</p>}
+        {post.excerpt && (
+          <p className="mt-6 text-base opacity-80 sm:mt-8 sm:text-xl">
+            {post.excerpt}
+          </p>
+        )}
 
         <div className="mt-10 flex flex-wrap gap-8 border-y py-6">
           <div className="flex items-center gap-3">
@@ -84,7 +90,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         {post.coverImage.url && (
-          <div className="relative mt-12 h-[550px] overflow-hidden rounded-[20px]">
+          <div className="relative mt-8 h-[280px] overflow-hidden rounded-[20px] sm:mt-12 sm:h-[400px] md:h-[550px]">
             <Image src={post.coverImage.url} alt={post.title} fill priority className="object-cover" />
           </div>
         )}

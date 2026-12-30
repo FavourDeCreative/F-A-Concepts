@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import Link from "next/link";
 
 import {
@@ -16,22 +16,30 @@ export default function TermsOfService() {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".terms-animate",
-        {
-          opacity: 0,
-          y: 30,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-        }
+      const elements = gsap.utils.toArray<HTMLElement>(
+        '[data-gsap="terms-reveal"]',
+        page,
       );
-    }, pageRef);
+
+      elements.forEach((element) => {
+        gsap.fromTo(
+          element,
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: revealOnScroll(element, "top 90%"),
+          },
+        );
+      });
+    }, page);
 
     return () => ctx.revert();
   }, []);
@@ -47,13 +55,17 @@ export default function TermsOfService() {
 
           <Link
             href="/"
-            className="terms-animate inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition mb-10"
+            data-gsap="terms-reveal"
+            className="mb-10 inline-flex items-center gap-2 text-gray-400 transition hover:text-red-500"
           >
             <FaArrowLeft />
             Back to Home
           </Link>
 
-          <div className="terms-animate flex items-center gap-4 mb-5">
+          <div
+            data-gsap="terms-reveal"
+            className="mb-5 flex items-center gap-4"
+          >
             <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center">
               <FaFileContract size={26} />
             </div>
@@ -63,17 +75,23 @@ export default function TermsOfService() {
             </span>
           </div>
 
-          <h1 className="terms-animate text-4xl md:text-6xl font-bold">
+          <h1
+            data-gsap="terms-reveal"
+            className="text-3xl font-bold sm:text-4xl md:text-6xl"
+          >
             Terms of Service
           </h1>
 
-          <p className="terms-animate mt-5 text-gray-400 max-w-2xl leading-relaxed">
+          <p
+            data-gsap="terms-reveal"
+            className="mt-5 max-w-2xl leading-relaxed text-gray-400"
+          >
             These terms explain the rules and conditions that apply when
             you access our website, purchase products, or use the services
             provided by Favouritech Auto Concepts.
           </p>
 
-          <p className="terms-animate mt-4 text-sm text-gray-500">
+          <p data-gsap="terms-reveal" className="mt-4 text-sm text-gray-500">
             Last updated: August 2026
           </p>
 
@@ -85,7 +103,10 @@ export default function TermsOfService() {
         <div className="max-w-5xl mx-auto space-y-8">
 
           {/* HIGHLIGHTS */}
-          <div className="terms-animate grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+          <div
+            data-gsap="terms-reveal"
+            className="mb-12 grid grid-cols-1 gap-5 md:grid-cols-3"
+          >
 
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
               <FaCar className="text-red-500 mb-4" size={25} />
@@ -129,9 +150,11 @@ export default function TermsOfService() {
           </div>
 
           {/* TERMS */}
-          <article className="terms-animate bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-10 space-y-10">
+          <article
+            className="space-y-10 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 md:p-10"
+          >
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 1. Acceptance of Terms
               </h2>
@@ -144,7 +167,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 2. Our Services
               </h2>
@@ -158,7 +181,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 3. Vehicle Services
               </h2>
@@ -178,7 +201,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 4. Products and Parts
               </h2>
@@ -191,7 +214,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 5. Payments
               </h2>
@@ -204,7 +227,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 6. Appointments and Cancellations
               </h2>
@@ -216,7 +239,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 7. Vehicle Tracking Services
               </h2>
@@ -230,7 +253,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 8. Limitation of Liability
               </h2>
@@ -245,7 +268,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 9. Website Usage
               </h2>
@@ -257,7 +280,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 10. Changes to These Terms
               </h2>
@@ -269,7 +292,7 @@ export default function TermsOfService() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="terms-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 11. Contact Us
               </h2>
@@ -284,7 +307,10 @@ export default function TermsOfService() {
           </article>
 
           {/* BUTTONS */}
-          <div className="terms-animate flex flex-wrap gap-4 pt-4">
+          <div
+            data-gsap="terms-reveal"
+            className="flex flex-wrap gap-4 pt-4"
+          >
 
             <Link
               href="/"

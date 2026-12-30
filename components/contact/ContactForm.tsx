@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import { FaPaperPlane } from "react-icons/fa";
 
 export default function ContactForm() {
@@ -11,18 +11,20 @@ export default function ContactForm() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".form-title", {
+      gsap.from('[data-gsap="contact-form-title"]', {
         y: 40,
         opacity: 0,
         duration: 1,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
 
-      gsap.from(".form-field", {
+      gsap.from('[data-gsap="contact-form-field"]', {
         y: 30,
         opacity: 0,
         duration: 0.8,
         stagger: 0.1,
         delay: 0.2,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
     }, sectionRef);
 
@@ -48,7 +50,10 @@ export default function ContactForm() {
     <section ref={sectionRef} className="w-full py-24" id="contact-form">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mb-14 text-center">
-          <h2 className="form-title text-4xl font-bold md:text-5xl cta-title">
+          <h2
+            data-gsap="contact-form-title"
+            className="text-3xl font-bold text-[var(--pc)] sm:text-4xl md:text-5xl"
+          >
             Send Us A Message
           </h2>
 
@@ -63,7 +68,7 @@ export default function ContactForm() {
           className="rounded-3xl border p-8 md:p-10 gd"
         >
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="form-field">
+            <div data-gsap="contact-form-field">
               <label className="mb-2 block font-medium">Full Name</label>
 
               <input
@@ -74,7 +79,7 @@ export default function ContactForm() {
               />
             </div>
 
-            <div className="form-field">
+            <div data-gsap="contact-form-field">
               <label className="mb-2 block font-medium">Email Address</label>
 
               <input
@@ -85,7 +90,7 @@ export default function ContactForm() {
               />
             </div>
 
-            <div className="form-field">
+            <div data-gsap="contact-form-field">
               <label className="mb-2 block font-medium">Phone Number</label>
 
               <input
@@ -95,7 +100,7 @@ export default function ContactForm() {
               />
             </div>
 
-            <div className="form-field">
+            <div data-gsap="contact-form-field">
               <label className="mb-2 block font-medium">Vehicle</label>
 
               <input
@@ -105,7 +110,10 @@ export default function ContactForm() {
               />
             </div>
 
-            <div className="form-field md:col-span-2">
+            <div
+              data-gsap="contact-form-field"
+              className="md:col-span-2"
+            >
               <label className="mb-2 block font-medium">
                 Service Interested In
               </label>
@@ -120,7 +128,10 @@ export default function ContactForm() {
               </select>
             </div>
 
-            <div className="form-field md:col-span-2">
+            <div
+              data-gsap="contact-form-field"
+              className="md:col-span-2"
+            >
               <label className="mb-2 block font-medium">Message</label>
 
               <textarea

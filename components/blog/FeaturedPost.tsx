@@ -17,7 +17,7 @@ export default async function FeaturedPost() {
             Featured Article
           </span>
 
-          <h2 className="mt-5 text-4xl font-bold md:text-5xl">Editor's Pick</h2>
+          <h2 className="mt-5 text-3xl font-bold sm:text-4xl md:text-5xl">Editor's Pick</h2>
         </div>
 
         <div className="grid items-center gap-14 lg:grid-cols-2">
@@ -42,7 +42,7 @@ export default async function FeaturedPost() {
               </span>
             )}
 
-            <h3 className="mt-6 text-4xl font-bold leading-tight">
+            <h3 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl">
               {post.title}
             </h3>
 

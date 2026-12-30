@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import { FaArrowRight } from "react-icons/fa";
 import Link from "next/link";
 import type { Project } from "@/lib/content";
@@ -15,25 +15,28 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".project-title", {
+      gsap.from('[data-gsap="featured-projects-title"]', {
         y: 40,
         opacity: 0,
         duration: 1,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
 
-      gsap.from(".project-subtitle", {
+      gsap.from('[data-gsap="featured-projects-subtitle"]', {
         y: 30,
         opacity: 0,
         duration: 1,
         delay: 0.2,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
 
-      gsap.from(".project-card", {
+      gsap.from('[data-gsap="featured-project-card"]', {
         y: 50,
         opacity: 0,
         duration: 1,
         stagger: 0.15,
         delay: 0.3,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
     }, sectionRef);
 
@@ -45,11 +48,17 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
 
       {/* Header */}
       <div className="text-center mb-12">
-        <h2 className="project-title text-4xl md:text-5xl font-bold txt2">
+        <h2
+          data-gsap="featured-projects-title"
+          className="text-3xl font-bold sm:text-4xl md:text-5xl txt2"
+        >
           Featured Projects
         </h2>
 
-        <p className="project-subtitle mt-4 text-lg opacity-80">
+        <p
+          data-gsap="featured-projects-subtitle"
+          className="mt-4 text-lg opacity-80"
+        >
           Real work. Real transformations.
         </p>
       </div>
@@ -61,7 +70,8 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
           <Link
             key={project._id}
             href={`/projects/${project.slug.current}`}
-            className="project-card group relative overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-md gd"
+            data-gsap="featured-project-card"
+            className="group relative overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-md gd"
           >
             {/* Image */}
             <div className="h-56 w-full overflow-hidden">

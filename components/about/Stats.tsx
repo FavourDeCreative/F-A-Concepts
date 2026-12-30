@@ -101,7 +101,7 @@ export default function Stats() {
 
           <h2
             data-about-gsap="stats-title"
-            className="mt-6 text-4xl font-bold md:text-5xl"
+            className="mt-6 text-3xl font-bold sm:text-4xl md:text-5xl"
           >
             Trusted By Hundreds
             <br />
@@ -125,7 +125,7 @@ export default function Stats() {
                   {stat.icon}
                 </div>
 
-                <h3 className="text-5xl font-bold">
+                <h3 className="text-4xl font-bold sm:text-5xl">
                   <span
                     data-about-gsap="counter"
                     data-target={stat.number}

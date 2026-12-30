@@ -10,7 +10,7 @@ export default function RelatedPosts({ posts }: Props) {
 
   return (
     <section className="mt-24">
-      <h2 className="mb-10 text-4xl font-bold">Related Articles</h2>
+      <h2 className="mb-10 text-3xl font-bold sm:text-4xl">Related Articles</h2>
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import Link from "next/link";
 import {
   FaShieldAlt,
@@ -15,22 +15,30 @@ export default function PrivacyPolicy() {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".privacy-animate",
-        {
-          opacity: 0,
-          y: 30,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-        }
+      const elements = gsap.utils.toArray<HTMLElement>(
+        '[data-gsap="privacy-reveal"]',
+        page,
       );
-    }, pageRef);
+
+      elements.forEach((element) => {
+        gsap.fromTo(
+          element,
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: revealOnScroll(element, "top 90%"),
+          },
+        );
+      });
+    }, page);
 
     return () => ctx.revert();
   }, []);
@@ -46,13 +54,17 @@ export default function PrivacyPolicy() {
 
           <Link
             href="/"
-            className="privacy-animate inline-flex items-center gap-2 text-gray-400 hover:text-red-500 transition mb-10"
+            data-gsap="privacy-reveal"
+            className="mb-10 inline-flex items-center gap-2 text-gray-400 transition hover:text-red-500"
           >
             <FaArrowLeft />
             Back to Home
           </Link>
 
-          <div className="privacy-animate flex items-center gap-4 mb-5">
+          <div
+            data-gsap="privacy-reveal"
+            className="mb-5 flex items-center gap-4"
+          >
             <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center">
               <FaShieldAlt size={26} />
             </div>
@@ -62,17 +74,23 @@ export default function PrivacyPolicy() {
             </span>
           </div>
 
-          <h1 className="privacy-animate text-4xl md:text-6xl font-bold">
+          <h1
+            data-gsap="privacy-reveal"
+            className="text-3xl font-bold sm:text-4xl md:text-6xl"
+          >
             Privacy Policy
           </h1>
 
-          <p className="privacy-animate mt-5 text-gray-400 max-w-2xl leading-relaxed">
+          <p
+            data-gsap="privacy-reveal"
+            className="mt-5 max-w-2xl leading-relaxed text-gray-400"
+          >
             Your privacy matters to us. This policy explains how
             Favouritech Auto Concepts collects, uses, protects, and
             handles information when you use our website and services.
           </p>
 
-          <p className="privacy-animate mt-4 text-sm text-gray-500">
+          <p data-gsap="privacy-reveal" className="mt-4 text-sm text-gray-500">
             Last updated: August 2026
           </p>
         </div>
@@ -82,7 +100,10 @@ export default function PrivacyPolicy() {
       <section className="px-6 pb-24">
         <div className="max-w-5xl mx-auto space-y-8">
 
-          <div className="privacy-animate grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+          <div
+            data-gsap="privacy-reveal"
+            className="mb-12 grid grid-cols-1 gap-5 md:grid-cols-3"
+          >
 
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
               <FaLock className="text-red-500 mb-4" size={25} />
@@ -119,9 +140,11 @@ export default function PrivacyPolicy() {
 
           </div>
 
-          <article className="privacy-animate bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-10 space-y-10">
+          <article
+            className="space-y-10 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 md:p-10"
+          >
 
-            <section>
+            <section data-gsap="privacy-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 1. Information We Collect
               </h2>
@@ -139,7 +162,7 @@ export default function PrivacyPolicy() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="privacy-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 2. How We Use Your Information
               </h2>
@@ -153,7 +176,7 @@ export default function PrivacyPolicy() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="privacy-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 3. Cookies
               </h2>
@@ -165,7 +188,7 @@ export default function PrivacyPolicy() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="privacy-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 4. Third-Party Services
               </h2>
@@ -179,7 +202,7 @@ export default function PrivacyPolicy() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="privacy-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 5. Data Protection
               </h2>
@@ -191,7 +214,7 @@ export default function PrivacyPolicy() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="privacy-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 6. Your Rights
               </h2>
@@ -203,7 +226,7 @@ export default function PrivacyPolicy() {
               </p>
             </section>
 
-            <section>
+            <section data-gsap="privacy-reveal">
               <h2 className="text-2xl font-bold mb-4">
                 7. Contact Us
               </h2>
@@ -218,7 +241,10 @@ export default function PrivacyPolicy() {
 
           </article>
 
-          <div className="privacy-animate flex flex-wrap gap-4 pt-4">
+          <div
+            data-gsap="privacy-reveal"
+            className="flex flex-wrap gap-4 pt-4"
+          >
             <Link
               href="/"
               className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-red-500 text-white font-semibold hover:bg-red-600 transition"

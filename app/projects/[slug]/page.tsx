@@ -54,15 +54,15 @@ export default async function ProjectDetailsPage({ params }: Props) {
 
   if (!project) {
     return (
-      <main className="flex min-h-screen items-center justify-center">
-        <h1 className="text-4xl font-bold">Project Not Found</h1>
+      <main className="flex min-h-screen items-center justify-center px-6 pt-20">
+        <h1 className="text-3xl font-bold sm:text-4xl">Project Not Found</h1>
       </main>
     );
   }
 
   return (
     <>
-      <main className="w-full py-32">
+      <main className="w-full pb-16 pt-24 md:py-32">
         <div className="mx-auto max-w-7xl px-6">
           {/* Breadcrumb */}
 
@@ -73,7 +73,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
 
           {/* Cover Image */}
 
-          <div className="relative h-[550px] overflow-hidden rounded-[15px]">
+          <div className="relative h-[280px] overflow-hidden rounded-[15px] sm:h-[400px] md:h-[550px]">
             <Image
               src={project.coverImage.url}
               alt={project.title}
@@ -90,7 +90,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
               {project.service?.title}
             </span>
 
-            <h1 className="mt-5 text-4xl font-bold md:text-6xl">
+            <h1 className="mt-5 break-words text-3xl font-bold sm:text-4xl md:text-6xl">
               {project.title}
             </h1>
           </section>
@@ -126,7 +126,9 @@ export default async function ProjectDetailsPage({ params }: Props) {
           {/* Overview */}
 
           <section className="mt-20">
-            <h2 className="mb-8 text-3xl font-bold">Project Overview</h2>
+            <h2 className="mb-8 text-2xl font-bold sm:text-3xl">
+              Project Overview
+            </h2>
 
             <article className="prose max-w-none">
               <PortableText value={project.description} />
@@ -147,8 +149,8 @@ export default async function ProjectDetailsPage({ params }: Props) {
 
           {/* CTA */}
 
-          <section className="mt-24 rounded-[15px] border p-12 text-center">
-            <h2 className="text-4xl font-bold">
+          <section className="mt-24 rounded-[15px] border p-6 text-center sm:p-8 md:p-12">
+            <h2 className="text-2xl font-bold sm:text-3xl md:text-4xl">
               Ready to Upgrade Your Vehicle?
             </h2>
 
@@ -158,17 +160,17 @@ export default async function ProjectDetailsPage({ params }: Props) {
               Favouritech Auto Concepts is here to help transform your vehicle.
             </p>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-4">
               <Link
                 href="/contact"
-                className="rounded-full border px-8 py-4 font-semibold transition hover:scale-105"
+                className="rounded-full border px-5 py-3 font-semibold transition hover:scale-105 sm:px-8 sm:py-4"
               >
                 Book Appointment
               </Link>
 
               <Link
                 href="/services"
-                className="rounded-full border px-8 py-4 font-semibold transition hover:scale-105"
+                className="rounded-full border px-5 py-3 font-semibold transition hover:scale-105 sm:px-8 sm:py-4"
               >
                 Explore Services
               </Link>

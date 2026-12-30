@@ -10,7 +10,7 @@ export default async function ServicesGrid() {
     <section className="py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 text-center">
-          <h2 className="text-4xl font-bold txt2">What We Do</h2>
+          <h2 className="text-3xl font-bold md:text-4xl txt2">What We Do</h2>
 
           <p className="mx-auto mt-5 max-w-2xl opacity-80">
             From diagnostics and repairs to premium upgrades, we help transform

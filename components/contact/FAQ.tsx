@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import { FaChevronDown } from "react-icons/fa";
 
 const faqs = [
@@ -43,18 +43,20 @@ export default function FAQ() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".faq-title", {
+      gsap.from('[data-gsap="contact-faq-title"]', {
         y: 40,
         opacity: 0,
         duration: 1,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
 
-      gsap.from(".faq-item", {
+      gsap.from('[data-gsap="contact-faq-item"]', {
         y: 40,
         opacity: 0,
         duration: 0.8,
         stagger: 0.1,
         delay: 0.2,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
     }, sectionRef);
 
@@ -65,7 +67,10 @@ export default function FAQ() {
     <section ref={sectionRef} className="w-full py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mb-14 text-center">
-          <h2 className="faq-title text-4xl font-bold md:text-5xl cta-title">
+          <h2
+            data-gsap="contact-faq-title"
+            className="text-3xl font-bold text-[var(--pc)] sm:text-4xl md:text-5xl"
+          >
             Frequently Asked Questions
           </h2>
 
@@ -82,7 +87,8 @@ export default function FAQ() {
             return (
               <div
                 key={index}
-                className="faq-item overflow-hidden rounded-2xl border gd"
+                data-gsap="contact-faq-item"
+                className="overflow-hidden rounded-2xl border gd"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}

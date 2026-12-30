@@ -96,7 +96,7 @@ export default function WhyChooseUs() {
 
           <h2
             data-about-gsap="choose-title"
-            className="mt-6 text-4xl font-bold md:text-5xl"
+            className="mt-6 text-3xl font-bold sm:text-4xl md:text-5xl"
           >
             Why Drivers Trust
             <br />

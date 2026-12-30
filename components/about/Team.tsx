@@ -74,7 +74,7 @@ export default function Team() {
 
           <h2
             data-about-gsap="team-title"
-            className="mt-6 text-4xl font-bold md:text-5xl"
+            className="mt-6 text-3xl font-bold sm:text-4xl md:text-5xl"
           >
             Meet The Experts
             <br />

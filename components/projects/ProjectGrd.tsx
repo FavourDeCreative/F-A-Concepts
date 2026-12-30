@@ -11,7 +11,7 @@ export default async function ProjectsGrid() {
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-14 text-center">
-          <h2 className="text-4xl font-bold md:text-5xl tt3">Completed Projects</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl tt3">Completed Projects</h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-lg opacity-80">
             Explore some of the transformations we've completed for our

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import {
   FaWhatsapp,
   FaPhone,
@@ -42,7 +42,7 @@ export default function CTA() {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".cta-title",
+        '[data-gsap="home-cta-title"]',
         {
           y: 50,
           autoAlpha: 0,
@@ -53,11 +53,12 @@ export default function CTA() {
           duration: 1,
           ease: "power3.out",
           clearProps: "all",
+          scrollTrigger: revealOnScroll(sectionRef.current),
         },
       );
 
       gsap.fromTo(
-        ".cta-sub",
+        '[data-gsap="home-cta-subtitle"]',
         {
           y: 30,
           autoAlpha: 0,
@@ -69,11 +70,12 @@ export default function CTA() {
           delay: 0.2,
           ease: "power3.out",
           clearProps: "all",
+          scrollTrigger: revealOnScroll(sectionRef.current),
         },
       );
 
       gsap.fromTo(
-        ".cta-btn",
+        '[data-gsap="home-cta-actions"]',
         {
           y: 30,
           autoAlpha: 0,
@@ -86,11 +88,12 @@ export default function CTA() {
           delay: 0.35,
           ease: "power3.out",
           clearProps: "all",
+          scrollTrigger: revealOnScroll(sectionRef.current),
         },
       );
 
       gsap.fromTo(
-        ".cta-social",
+        '[data-gsap="home-cta-socials"]',
         {
           y: 20,
           autoAlpha: 0,
@@ -103,6 +106,7 @@ export default function CTA() {
           delay: 0.5,
           ease: "power3.out",
           clearProps: "all",
+          scrollTrigger: revealOnScroll(sectionRef.current),
         },
       );
     }, sectionRef);
@@ -124,21 +128,30 @@ export default function CTA() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
-        <h2 className="cta-title text-4xl font-bold leading-tight md:text-6xl">
+        <h2
+          data-gsap="home-cta-title"
+          className="text-3xl font-bold leading-tight text-[var(--pc)] sm:text-4xl md:text-6xl"
+        >
           Ready to Transform Your Vehicle?
         </h2>
 
-        <p className="cta-sub mt-6 max-w-2xl text-lg txt3">
+        <p
+          data-gsap="home-cta-subtitle"
+          className="mt-6 max-w-2xl text-lg txt3"
+        >
           From diagnostics and auto electrical repairs to infotainment, ambient
           lighting, tinting and premium upgrades, we're ready to help.
         </p>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
+        <div
+          data-gsap="home-cta-actions"
+          className="mt-10 flex flex-wrap justify-center gap-4"
+        >
           <a
             href="https://wa.me/2349112718068"
             target="_blank"
             rel="noopener noreferrer"
-            className="cta-btn inline-flex items-center gap-3 rounded-full bg-green-600 px-8 py-4 font-semibold text-white transition hover:scale-105 hover:bg-green-700"
+            className="inline-flex items-center gap-3 rounded-full bg-green-600 px-8 py-4 font-semibold text-white transition hover:scale-105 hover:bg-green-700"
           >
             <FaWhatsapp size={22} />
             Chat on WhatsApp
@@ -146,14 +159,17 @@ export default function CTA() {
 
           <a
             href="tel:+2348167624681"
-            className="cta-btn inline-flex items-center gap-3 rounded-full border border-white px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-black"
+            className="inline-flex items-center gap-3 rounded-full border border-white px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-black"
           >
             <FaPhone size={20} />
             Call Now
           </a>
         </div>
 
-        <div className="mt-12 flex items-center gap-4">
+        <div
+          data-gsap="home-cta-socials"
+          className="mt-12 flex items-center gap-4"
+        >
           {socials.map((social) => (
             <a
               key={social.label}
@@ -161,7 +177,7 @@ export default function CTA() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.label}
-              className="cta-social flex h-11 w-11 items-center justify-center rounded-full border transition soc"
+              className="flex h-11 w-11 items-center justify-center rounded-full border transition soc"
             >
               {social.icon}
             </a>

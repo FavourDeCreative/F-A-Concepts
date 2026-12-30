@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "@/lib/gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import {
   FaQuoteLeft,
   FaStar,
@@ -17,6 +17,7 @@ interface TestimonialsProps {
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const cardTweenRef = useRef<gsap.core.Tween | null>(null);
   const [current, setCurrent] = useState(0);
 
   // Entry animation
@@ -26,42 +27,40 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
         y: 40,
         opacity: 0,
         duration: 1,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
+        scrollTrigger: revealOnScroll(sectionRef.current, "top 80%"),
       });
       gsap.from('[data-testimonial-gsap="card"]', {
         y: 30,
         opacity: 0,
         duration: 1,
         delay: 0.3,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          once: true,
-        },
+        scrollTrigger: revealOnScroll(sectionRef.current, "top 80%"),
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      cardTweenRef.current?.kill();
+      cardTweenRef.current = null;
+    };
   }, []);
 
   if (testimonials.length === 0) return null;
 
   const animateCard = (callback: () => void) => {
-    if (!cardRef.current) return;
+    const card = cardRef.current;
+    if (!card) return;
 
-    gsap.to(cardRef.current, {
+    cardTweenRef.current?.kill();
+    cardTweenRef.current = gsap.to(card, {
       opacity: 0,
       y: 20,
       duration: 0.25,
       ease: "power2.in",
       onComplete: () => {
         callback();
-        gsap.fromTo(
-          cardRef.current,
+        cardTweenRef.current = gsap.fromTo(
+          card,
           { opacity: 0, y: -20 },
           { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
         );
@@ -89,7 +88,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
       <div className="text-center mb-14">
         <h2
           data-testimonial-gsap="title"
-          className="text-4xl font-bold txt2 md:text-5xl"
+          className="text-3xl font-bold sm:text-4xl md:text-5xl txt2"
         >
           What Clients Say
         </h2>

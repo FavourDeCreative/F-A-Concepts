@@ -1,13 +1,28 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap, { revealOnScroll } from "@/lib/gsap";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import Link from "next/link";
 import type { Service } from "@/lib/content";
 
 interface ServicesProps {
   services: Service[];
+}
+
+function createAutoScrollTween(
+  container: HTMLDivElement,
+  oneThird: number,
+) {
+  return gsap.to(container, {
+    scrollLeft: oneThird * 2,
+    duration: 18,
+    ease: "none",
+    repeat: -1,
+    onRepeat: () => {
+      container.scrollLeft = oneThird;
+    },
+  });
 }
 
 // Triple the list so there's always content on both sides
@@ -19,17 +34,19 @@ export default function Services({ services }: ServicesProps) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".service-title", {
+      gsap.from('[data-gsap="home-services-title"]', {
         y: 40,
         opacity: 0,
         duration: 1,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
 
-      gsap.from(".service-card", {
+      gsap.from('[data-gsap="home-service-card"]', {
         x: 40,
         opacity: 0,
         duration: 1,
         stagger: 0.1,
+        scrollTrigger: revealOnScroll(sectionRef.current),
       });
     }, sectionRef);
 
@@ -39,43 +56,46 @@ export default function Services({ services }: ServicesProps) {
   // Auto scroll with GSAP — seamless infinite loop
   useEffect(() => {
     const container = scrollRef.current;
-    if (!container) return;
+    if (!container || services.length === 0) return;
 
     // Start at the middle set so user can scroll both ways
+    if (container.scrollWidth <= container.clientWidth) return;
+
     const oneThird = container.scrollWidth / 3;
+    if (oneThird === 0) return;
+
     container.scrollLeft = oneThird;
 
     // Auto-scroll tween
-    tweenRef.current = gsap.to(container, {
-      scrollLeft: oneThird * 2,
-      duration: 18,
-      ease: "none",
-      repeat: -1,
-      onRepeat: () => {
-        container.scrollLeft = oneThird;
-      },
-    });
+    tweenRef.current = createAutoScrollTween(container, oneThird);
 
     return () => {
       tweenRef.current?.kill();
+      tweenRef.current = null;
     };
-  }, []);
+  }, [services.length]);
 
   const scroll = (direction: "left" | "right") => {
     const container = scrollRef.current;
-    if (!container) return;
+    if (
+      !container ||
+      services.length === 0 ||
+      container.scrollWidth <= container.clientWidth
+    ) {
+      return;
+    }
 
     const scrollAmount = 360;
     const oneThird = container.scrollWidth / 3;
 
     // Pause auto-scroll while user navigates
-    tweenRef.current?.pause();
+    tweenRef.current?.kill();
 
     const newPos =
       container.scrollLeft +
       (direction === "left" ? -scrollAmount : scrollAmount);
 
-    gsap.to(container, {
+    tweenRef.current = gsap.to(container, {
       scrollLeft: newPos,
       duration: 0.5,
       ease: "power2.out",
@@ -89,15 +109,7 @@ export default function Services({ services }: ServicesProps) {
         }
 
         // Resume auto-scroll
-        tweenRef.current = gsap.to(container, {
-          scrollLeft: container.scrollLeft + oneThird,
-          duration: 18,
-          ease: "none",
-          repeat: -1,
-          onRepeat: () => {
-            container.scrollLeft = oneThird;
-          },
-        });
+        tweenRef.current = createAutoScrollTween(container, oneThird);
       },
     });
   };
@@ -106,7 +118,10 @@ export default function Services({ services }: ServicesProps) {
     <section ref={sectionRef} className="w-full py-20 px-6">
       {/* Header */}
       <div className="text-center mb-10">
-        <h2 className="service-title text-4xl md:text-5xl font-bold txt2">
+        <h2
+          data-gsap="home-services-title"
+          className="text-3xl font-bold sm:text-4xl md:text-5xl txt2"
+        >
           Our Services
         </h2>
         <p className="mt-4 text-lg opacity-80">Choose a service</p>
@@ -144,7 +159,8 @@ export default function Services({ services }: ServicesProps) {
               <Link
                 key={`${service._id}-${index}`}
                 href={`/services/${service.slug.current}`}
-                className="service-card min-w-[280px] overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-md flex-shrink-0 gd md:min-w-[340px]"
+                data-gsap="home-service-card"
+                className="min-w-[280px] flex-shrink-0 overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-md gd md:min-w-[340px]"
               >
                 <div className="h-48 w-full overflow-hidden">
                   <img

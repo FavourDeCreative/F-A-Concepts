@@ -25,13 +25,15 @@ export default function ProjectBreadcrumb({
       {service && (
         <>
           <FaChevronRight size={10} />
-          <span>{service}</span>
+          <span className="min-w-0 break-words">{service}</span>
         </>
       )}
 
       <FaChevronRight size={10} />
 
-      <span className="font-semibold opacity-100">{title}</span>
+      <span className="min-w-0 break-words font-semibold opacity-100">
+        {title}
+      </span>
     </nav>
   );
 }

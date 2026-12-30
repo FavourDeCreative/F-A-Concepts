@@ -12,15 +12,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 .top{
   color: var(--white);
 
-}
-
-.cta-btn{
-  background-color: var(--pc);
 }
 
 .tt{
@@ -68,20 +65,13 @@ html {
 }
 .txt{
   color: var(--white);
-  font-size: 1.2rem;
 }
 .txt2{
   color: var(--pc);
-  font-size: 3rem;
 }
 .txt3{
   color: var(--black);
 }
-.hero-text{
-  color: var(--white);
-
-}
-
 .btn1{
   color: var(--white);
   background: var(--pc);
@@ -115,9 +105,4 @@ html {
   color: var(--hover1);
   transform: scale(1.05);
   border: 1px solid var(--hover1);
-}
-
-.cta-title{
-  color: var(--pc);
-  font-size: 2rem;
 }

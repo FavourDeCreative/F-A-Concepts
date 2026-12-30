@@ -67,7 +67,7 @@ export default function ShopPage() {
             Favouritech Auto Concepts
           </p> */}
 
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-7xl">
+          <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-4xl md:text-7xl">
             Everything Your
             <span className="block text-red-500">
               Vehicle Needs.

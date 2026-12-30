@@ -74,7 +74,7 @@ export default function CTA() {
 
           <h2
             data-about-gsap="cta-title"
-            className="mt-8 text-4xl font-bold leading-tight md:text-6xl"
+            className="mt-8 text-3xl font-bold leading-tight sm:text-4xl md:text-6xl"
           >
             Ready to Give Your Vehicle
             <br />

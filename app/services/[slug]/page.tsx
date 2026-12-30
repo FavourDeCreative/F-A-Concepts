@@ -40,19 +40,19 @@ export default async function ServicePage({ params }: Props) {
 
   if (!service) {
     return (
-      <main className="flex min-h-screen items-center justify-center">
-        <h1 className="text-4xl font-bold">Service Not Found</h1>
+      <main className="flex min-h-screen items-center justify-center px-6 pt-20">
+        <h1 className="text-3xl font-bold sm:text-4xl">Service Not Found</h1>
       </main>
     );
   }
 
   return (
     <>
-      <main className="py-32">
+      <main className="pb-16 pt-24 md:py-32">
         <div className="mx-auto max-w-7xl px-6">
           <ServiceBreadcrumb title={service.title} />
 
-          <div className="relative h-[500px] overflow-hidden rounded-[20px]">
+          <div className="relative h-[280px] overflow-hidden rounded-[20px] sm:h-[400px] md:h-[500px]">
             <Image
               src={service.coverImage.url}
               alt={service.title}
@@ -63,7 +63,9 @@ export default async function ServicePage({ params }: Props) {
           </div>
 
           <section className="mt-10">
-            <h1 className="text-5xl font-bold">{service.title}</h1>
+            <h1 className="break-words text-3xl font-bold sm:text-4xl md:text-5xl">
+              {service.title}
+            </h1>
 
             <p className="mt-6 max-w-4xl text-lg opacity-80">
               {service.shortDescription}
@@ -71,7 +73,9 @@ export default async function ServicePage({ params }: Props) {
           </section>
 
           <section className="mt-20">
-            <h2 className="mb-8 text-3xl font-bold">About This Service</h2>
+            <h2 className="mb-8 text-2xl font-bold sm:text-3xl">
+              About This Service
+            </h2>
 
             <article className="prose max-w-none">
               <PortableText value={service.description} />
@@ -80,7 +84,7 @@ export default async function ServicePage({ params }: Props) {
 
           {service.benefits?.length > 0 && (
             <section className="mt-20">
-              <h2 className="mb-8 text-3xl font-bold">Benefits</h2>
+              <h2 className="mb-8 text-2xl font-bold sm:text-3xl">Benefits</h2>
 
               <div className="grid gap-6 md:grid-cols-2">
                 {service.benefits.map((benefit: string, index: number) => (
@@ -101,25 +105,27 @@ export default async function ServicePage({ params }: Props) {
 
           <RelatedServices slug={slug} />
 
-          <section className="mt-24 rounded-[20px] border p-12 text-center">
-            <h2 className="text-4xl font-bold">Need This Service?</h2>
+          <section className="mt-24 rounded-[20px] border p-6 text-center sm:p-8 md:p-12">
+            <h2 className="text-2xl font-bold sm:text-3xl md:text-4xl">
+              Need This Service?
+            </h2>
 
             <p className="mx-auto mt-5 max-w-3xl opacity-80">
               Book an appointment today and let our experts deliver professional
               automotive solutions tailored to your vehicle.
             </p>
 
-            <div className="mt-10 flex justify-center gap-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-4">
               <Link
                 href="/contact"
-                className="rounded-full border px-8 py-4 font-semibold"
+                className="rounded-full border px-5 py-3 font-semibold sm:px-8 sm:py-4"
               >
                 Book Appointment
               </Link>
 
               <Link
                 href="/projects"
-                className="rounded-full border px-8 py-4 font-semibold"
+                className="rounded-full border px-5 py-3 font-semibold sm:px-8 sm:py-4"
               >
                 View Our Projects
               </Link>

@@ -84,17 +84,17 @@ export default function AboutHero() {
 
       {/* Content */}
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-0">
         <span
           data-about-gsap="hero-subtitle"
-          className="inline-flex rounded-full border border-white/30 px-5 py-2 text-sm font-semibold text-white backdrop-blur-md"
+          className="inline-flex rounded-full border border-white/30 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md sm:px-5 sm:text-sm"
         >
           ABOUT FAVOURITECH AUTO CONCEPTS
         </span>
 
         <h1
           data-about-gsap="hero-title"
-          className="mt-8 max-w-4xl text-5xl font-bold leading-tight text-white md:text-7xl"
+          className="mt-6 max-w-4xl text-4xl font-bold leading-tight text-white sm:mt-8 sm:text-5xl md:text-7xl"
         >
           Driving Innovation.
           <br />
@@ -103,7 +103,7 @@ export default function AboutHero() {
 
         <p
           data-about-gsap="hero-text"
-          className="mt-8 max-w-3xl text-lg leading-8 text-gray-300 md:text-xl"
+          className="mt-6 max-w-3xl text-base leading-7 text-gray-300 sm:mt-8 sm:text-lg sm:leading-8 md:text-xl"
         >
           Favouritech Auto Concepts specializes in premium automotive
           diagnostics, repairs, infotainment installations, electrical
@@ -114,11 +114,11 @@ export default function AboutHero() {
 
         <div
           data-about-gsap="hero-buttons"
-          className="mt-12 flex flex-wrap gap-5"
+          className="mt-8 flex flex-wrap gap-3 sm:mt-12 sm:gap-5"
         >
           <Link
             href="/services"
-            className="flex items-center gap-3 rounded-full bg-red-700 px-8 py-4 font-semibold text-white transition duration-300 hover:scale-105"
+            className="flex items-center gap-3 rounded-full bg-red-700 px-6 py-3 font-semibold text-white transition duration-300 hover:scale-105 sm:px-8 sm:py-4"
           >
             Explore Services
             <FaArrowRight />
@@ -126,7 +126,7 @@ export default function AboutHero() {
 
           <Link
             href="/contact"
-            className="flex items-center gap-3 rounded-full border border-white px-8 py-4 font-semibold text-white transition duration-300 hover:bg-white hover:text-black"
+            className="flex items-center gap-3 rounded-full border border-white px-6 py-3 font-semibold text-white transition duration-300 hover:bg-white hover:text-black sm:px-8 sm:py-4"
           >
             <FaPhoneAlt />
             Contact Us
