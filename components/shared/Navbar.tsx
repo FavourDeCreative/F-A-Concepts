@@ -64,7 +64,9 @@ export default function Navbar() {
       ? gsap.to(sidebar, { x: 0, duration: 0.5, ease: "power3.out" })
       : gsap.to(sidebar, { x: "100%", duration: 0.5, ease: "power3.in" });
 
-    return () => tween.kill();
+    return () => {
+      tween.kill();
+    };
   }, [isOpen]);
 
   // Single scroll listener: handles hero detection + hide-on-scroll-down / show-on-scroll-up

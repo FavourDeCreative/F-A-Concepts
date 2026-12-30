@@ -22,7 +22,9 @@ export default function FloatingWhatsapp({ service }: Props) {
       ease: "power1.inOut",
     });
 
-    return () => tween.kill();
+    return () => {
+      tween.kill();
+    };
   }, []);
 
   const message = encodeURIComponent(
