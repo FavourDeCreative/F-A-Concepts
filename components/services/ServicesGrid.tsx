@@ -1,13 +1,10 @@
+import { getServices } from "@/lib/content";
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 
-import { client } from "@/lib/sanity.client";
-import { servicesQuery } from "@/lib/qurries";
-import { urlFor } from "@/lib/sanity.image";
-
 export default async function ServicesGrid() {
-  const services = await client.fetch(servicesQuery);
+  const services = await getServices();
 
   return (
     <section className="py-24">
@@ -22,7 +19,7 @@ export default async function ServicesGrid() {
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {services.map((service: any) => (
+          {services.map((service) => (
             <Link
               key={service._id}
               href={`/services/${service.slug.current}`}
@@ -30,7 +27,7 @@ export default async function ServicesGrid() {
             >
               <div className="relative h-72 overflow-hidden">
                 <Image
-                  src={urlFor(service.coverImage).url()}
+                  src={service.coverImage.url}
                   alt={service.title}
                   fill
                   className="object-cover transition duration-700 group-hover:scale-110"

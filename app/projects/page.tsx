@@ -47,3 +47,4 @@ export default function ProjectsPage() {
     </main>
   );
 }
+export const revalidate = 60;

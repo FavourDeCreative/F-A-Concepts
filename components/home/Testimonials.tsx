@@ -1,54 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import gsap from "@/lib/gsap";
 import {
   FaQuoteLeft,
   FaStar,
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
+import type { Testimonial } from "@/lib/content";
 
-const testimonials = [
-  {
-    name: "David O.",
-    avatar: "/testimonials/david.jpg",
-    title: "Car Enthusiast",
-    date: "March 2025",
-    message:
-      "FAC upgraded my car infotainment system perfectly. The job was clean and professional.",
-    rating: 5,
-  },
-  {
-    name: "Sarah K.",
-    avatar: "/testimonials/sarah.jpg",
-    title: "Business Executive",
-    date: "January 2025",
-    message:
-      "Best auto workshop experience I've had. My car tint looks premium and heat reduction is insane.",
-    rating: 5,
-  },
-  {
-    name: "Michael T.",
-    avatar: "/testimonials/michael.jpg",
-    title: "Fleet Manager",
-    date: "February 2025",
-    message:
-      "They diagnosed my electrical issue quickly when others couldn't. Highly recommended.",
-    rating: 5,
-  },
-  {
-    name: "James A.",
-    avatar: "/testimonials/james.jpg",
-    title: "Mercedes Owner",
-    date: "April 2025",
-    message:
-      "My Mercedes ambient lighting upgrade came out better than I expected. Top-notch service.",
-    rating: 5,
-  },
-];
+interface TestimonialsProps {
+  testimonials: Testimonial[];
+}
 
-export default function Testimonials() {
+export default function Testimonials({ testimonials }: TestimonialsProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
@@ -56,12 +22,33 @@ export default function Testimonials() {
   // Entry animation
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".test-title", { y: 40, opacity: 0, duration: 1 });
-      gsap.from(".test-card", { y: 30, opacity: 0, duration: 1, delay: 0.3 });
+      gsap.from('[data-testimonial-gsap="title"]', {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+      gsap.from('[data-testimonial-gsap="card"]', {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        delay: 0.3,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
+
+  if (testimonials.length === 0) return null;
 
   const animateCard = (callback: () => void) => {
     if (!cardRef.current) return;
@@ -100,7 +87,10 @@ export default function Testimonials() {
     <section ref={sectionRef} className="w-full py-24 px-6">
       {/* Header */}
       <div className="text-center mb-14">
-        <h2 className="test-title text-4xl md:text-5xl font-bold txt2">
+        <h2
+          data-testimonial-gsap="title"
+          className="text-4xl font-bold txt2 md:text-5xl"
+        >
           What Clients Say
         </h2>
         <p className="mt-4 text-lg opacity-80">
@@ -122,8 +112,8 @@ export default function Testimonials() {
         {/* Card */}
         <div
           ref={cardRef}
-          className="test-card w-full max-w-lg rounded-2xl border bg-white/5 backdrop-blur-md p-8 flex flex-col gap-5 gd
-          "
+          data-testimonial-gsap="card"
+          className="flex w-full max-w-lg flex-col gap-5 rounded-2xl border bg-white/5 p-8 backdrop-blur-md gd"
         >
           {/* Quote */}
           <FaQuoteLeft className="opacity-60 text-2xl" />
@@ -140,15 +130,25 @@ export default function Testimonials() {
 
           {/* Avatar + Name + Title + Date */}
           <div className="flex items-center gap-4 mt-2">
-            <img
-              src={t.avatar}
-              alt={t.name}
-              className="w-12 h-12 rounded-full object-cover border gd"
-            />
+            {t.avatar ? (
+              <img
+                src={t.avatar}
+                alt={t.name}
+                className="w-12 h-12 rounded-full object-cover border gd"
+              />
+            ) : (
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border gd">
+                {t.name.charAt(0)}
+              </span>
+            )}
             <div>
               <p className="font-semibold">{t.name}</p>
-              <p className="text-xs opacity-60">{t.title}</p>
-              <p className="text-xs opacity-50 mt-0.5">{t.date}</p>
+              {t.role && <p className="text-xs opacity-60">{t.role}</p>}
+              {t.date && (
+                <p className="text-xs opacity-50 mt-0.5">
+                  {new Date(t.date).toLocaleDateString()}
+                </p>
+              )}
             </div>
           </div>
         </div>

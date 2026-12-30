@@ -11,7 +11,7 @@ import {
   FaTools,
 } from "react-icons/fa";
 
-import { getProducts, Product } from "@/lib/products";
+import type { Product } from "@/lib/products";
 
 export default function ShopPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -22,7 +22,13 @@ export default function ShopPage() {
   useEffect(() => {
     async function loadProducts() {
       try {
-        const data = await getProducts();
+        const response = await fetch("/api/products");
+        if (!response.ok) {
+          throw new Error(
+            `Product request failed with status ${response.status}.`,
+          );
+        }
+        const data: Product[] = await response.json();
         setProducts(data);
       } catch {
         setError("We couldn't load our products. Please try again.");

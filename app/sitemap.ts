@@ -1,3 +1,4 @@
+import { getServices, getProjects } from "@/lib/content";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
 
@@ -6,17 +7,9 @@ export const revalidate = 60;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.faconcepts.com.ng";
 
-  const services = await client.fetch(`
-    *[_type=="service"]{
-      "slug": slug.current
-    }
-  `);
+  const services = (await getServices()).map((s) => ({ slug: s.slug.current }));
 
-  const projects = await client.fetch(`
-    *[_type=="project"]{
-      "slug": slug.current
-    }
-  `);
+  const projects = (await getProjects()).map((p) => ({ slug: p.slug.current }));
 
   const posts = await getPosts();
 

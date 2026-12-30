@@ -1,17 +1,14 @@
+import { getProjects } from "@/lib/content";
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
-
-import { client } from "@/lib/sanity.client";
-import { relatedProjectsQuery } from "@/lib/qurries";
-import { urlFor } from "@/lib/sanity.image";
 
 interface Props {
   slug: string;
 }
 
 export default async function RelatedProjects({ slug }: Props) {
-  const projects = await client.fetch(relatedProjectsQuery, { slug });
+  const projects = (await getProjects()).filter((item) => item.slug.current !== slug).slice(0, 3);
 
   if (!projects.length) return null;
 
@@ -20,7 +17,7 @@ export default async function RelatedProjects({ slug }: Props) {
       <h2 className="mb-10 text-3xl font-bold">Related Projects</h2>
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project: any) => (
+        {projects.map((project) => (
           <Link
             key={project._id}
             href={`/projects/${project.slug.current}`}
@@ -28,7 +25,7 @@ export default async function RelatedProjects({ slug }: Props) {
           >
             <div className="relative h-60 overflow-hidden">
               <Image
-                src={urlFor(project.coverImage).url()}
+                src={project.coverImage.url}
                 alt={project.title}
                 fill
                 className="object-cover transition duration-700 group-hover:scale-110"

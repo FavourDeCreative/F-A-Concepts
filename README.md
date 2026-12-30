@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Content and images
+
+Public site content is read server-side from Firestore using Firebase Admin. Set
+`NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and
+`FIREBASE_PRIVATE_KEY` in the deployment environment.
+
+The site reads `services`, `projects`, `posts`, `categories`, `authors`,
+`testimonials`, and `products` collections. Services, projects, and posts must
+have `published: true`; products must have `isActive: true`. Store Cloudinary
+image URLs as strings or in an object with a `url` or `secure_url` property.
+Blog, service, and project body fields continue to use Portable Text data.
+
 ## Getting Started
 
 First, run the development server:

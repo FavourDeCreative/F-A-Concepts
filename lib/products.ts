@@ -1,12 +1,7 @@
 
-import {
-  collection,
-  getDocs,
-  query,
-  where,
-} from "firebase/firestore";
-
-import { db } from "./firebase-admin";
+import "server-only";
+import { adminDb } from "./firebase-admin";
+import { getImageUrl } from "./images";
 
 export interface Product {
   id: string;
@@ -21,23 +16,25 @@ export interface Product {
 }
 
 export async function getProducts(): Promise<Product[]> {
-  try {
-    const productsRef = collection(db, "products");
+  const snapshot = await adminDb
+    .collection("products")
+    .where("isActive", "==", true)
+    .get();
 
-    const productsQuery = query(
-      productsRef,
-      where("isActive", "==", true)
-    );
+  return snapshot.docs.map((document) => {
+    const data = document.data();
 
-    const snapshot = await getDocs(productsQuery);
-
-    return snapshot.docs.map((document) => ({
+    return {
       id: document.id,
-      ...document.data(),
-    })) as Product[];
-
-  } catch (error) {
-    console.error("Error fetching products:", error);
-    throw new Error("Unable to load products.");
-  }
+      name: typeof data.name === "string" ? data.name : "",
+      slug: typeof data.slug === "string" ? data.slug : "",
+      category: typeof data.category === "string" ? data.category : "",
+      price: typeof data.price === "number" ? data.price : 0,
+      stock: typeof data.stock === "number" ? data.stock : 0,
+      description:
+        typeof data.description === "string" ? data.description : "",
+      imageUrl: getImageUrl(data.imageUrl ?? data.image),
+      isActive: data.isActive === true,
+    };
+  });
 }

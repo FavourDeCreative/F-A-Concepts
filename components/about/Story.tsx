@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap from "@/lib/gsap";
 import { FaBullseye, FaEye, FaCheckCircle } from "react-icons/fa";
 
 export default function OurStory() {
@@ -10,25 +10,40 @@ export default function OurStory() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".story-image", {
+      gsap.from('[data-about-gsap="story-image"]', {
         x: -80,
         opacity: 0,
         duration: 1,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".story-content", {
+      gsap.from('[data-about-gsap="story-content"]', {
         x: 80,
         opacity: 0,
         duration: 1,
         delay: 0.2,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".story-card", {
+      gsap.from('[data-about-gsap="story-card"]', {
         y: 40,
         opacity: 0,
         duration: 0.8,
         stagger: 0.15,
         delay: 0.5,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
     }, sectionRef);
 
@@ -40,7 +55,7 @@ export default function OurStory() {
       <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:items-center">
         {/* Image */}
 
-        <div className="story-image">
+        <div data-about-gsap="story-image">
           <div className="relative h-[650px] overflow-hidden rounded-[25px]">
             <Image
               src="/about/our-story.jpg"
@@ -53,7 +68,7 @@ export default function OurStory() {
 
         {/* Content */}
 
-        <div className="story-content">
+        <div data-about-gsap="story-content">
           <span className="rounded-full border px-5 py-2 text-sm font-semibold">
             OUR STORY
           </span>
@@ -78,7 +93,10 @@ export default function OurStory() {
           {/* Mission & Vision */}
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="story-card rounded-3xl border p-6">
+            <div
+              data-about-gsap="story-card"
+              className="rounded-3xl border p-6"
+            >
               <FaBullseye size={30} className="mb-5 text-red-700" />
 
               <h3 className="text-2xl font-semibold">Our Mission</h3>
@@ -90,7 +108,10 @@ export default function OurStory() {
               </p>
             </div>
 
-            <div className="story-card rounded-3xl border p-6">
+            <div
+              data-about-gsap="story-card"
+              className="rounded-3xl border p-6"
+            >
               <FaEye size={30} className="mb-5 text-red-700" />
 
               <h3 className="text-2xl font-semibold">Our Vision</h3>
@@ -112,7 +133,11 @@ export default function OurStory() {
               "Modern workshop equipment",
               "Customer-first service approach",
             ].map((item) => (
-              <div key={item} className="story-card flex items-center gap-4">
+              <div
+                key={item}
+                data-about-gsap="story-card"
+                className="flex items-center gap-4"
+              >
                 <FaCheckCircle className="text-red-700" size={20} />
 
                 <span className="text-lg">{item}</span>

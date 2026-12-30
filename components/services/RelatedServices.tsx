@@ -1,17 +1,14 @@
+import { getServices } from "@/lib/content";
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
-
-import { client } from "@/lib/sanity.client";
-import { relatedServicesQuery } from "@/lib/qurries";
-import { urlFor } from "@/lib/sanity.image";
 
 interface Props {
   slug: string;
 }
 
 export default async function RelatedServices({ slug }: Props) {
-  const services = await client.fetch(relatedServicesQuery, { slug });
+  const services = (await getServices()).filter((item) => item.slug.current !== slug).slice(0, 3);
 
   if (!services.length) return null;
 
@@ -27,7 +24,7 @@ export default async function RelatedServices({ slug }: Props) {
       </div>
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((service: any) => (
+        {services.map((service) => (
           <Link
             key={service._id}
             href={`/services/${service.slug.current}`}
@@ -35,7 +32,7 @@ export default async function RelatedServices({ slug }: Props) {
           >
             <div className="relative h-64 overflow-hidden">
               <Image
-                src={urlFor(service.coverImage).url()}
+                src={service.coverImage.url}
                 alt={service.title}
                 fill
                 className="object-cover transition duration-700 group-hover:scale-110"

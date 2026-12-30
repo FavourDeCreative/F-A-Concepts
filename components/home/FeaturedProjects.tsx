@@ -3,31 +3,14 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { FaArrowRight } from "react-icons/fa";
+import Link from "next/link";
+import type { Project } from "@/lib/content";
 
-const projects = [
-  {
-    title: "Mercedes-Benz Ambient Lighting Upgrade",
-    image: "/projects/benz-light.jpg",
-    tag: "Vehicle Upgrade",
-  },
-  {
-    title: "Toyota Camry Android Screen Installation",
-    image: "/projects/camry-screen.jpg",
-    tag: "Infotainment",
-  },
-  {
-    title: "Lexus RX350 Ceramic Tint Job",
-    image: "/projects/lexus-tint.jpg",
-    tag: "Car Tinting",
-  },
-  {
-    title: "Honda Accord Full Electrical Diagnostics",
-    image: "/projects/honda-diagnostic.jpg",
-    tag: "Diagnostics",
-  },
-];
+interface FeaturedProjectsProps {
+  projects: Project[];
+}
 
-export default function FeaturedProjects() {
+export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -74,15 +57,16 @@ export default function FeaturedProjects() {
       {/* Grid */}
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
 
-        {projects.map((project, index) => (
-          <div
-            key={index}
+        {projects.map((project) => (
+          <Link
+            key={project._id}
+            href={`/projects/${project.slug.current}`}
             className="project-card group relative overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-md gd"
           >
             {/* Image */}
             <div className="h-56 w-full overflow-hidden">
               <img
-                src={project.image}
+                src={project.coverImage.url}
                 alt={project.title}
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
               />
@@ -91,7 +75,7 @@ export default function FeaturedProjects() {
             {/* Overlay content */}
             <div className="p-5">
               <span className="text-xs opacity-70">
-                {project.tag}
+                {project.service?.title ?? "Automotive Project"}
               </span>
 
               <h3 className="mt-2 text-lg font-semibold leading-snug">
@@ -105,7 +89,7 @@ export default function FeaturedProjects() {
 
             {/* hover glow effect */}
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition bg-gradient-to-t from-black/40 to-transparent" />
-          </div>
+          </Link>
         ))}
 
       </div>

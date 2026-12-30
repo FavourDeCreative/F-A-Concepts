@@ -1,12 +1,9 @@
+import { getProjects } from "@/lib/content";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { FaCalendarAlt, FaCar } from "react-icons/fa";
-
-import { client } from "@/lib/sanity.client";
-import { projectQuery } from "@/lib/qurries";
-import { urlFor } from "@/lib/sanity.image";
 
 import ProjectBreadcrumb from "@/components/projects/ProjectBreadcrumb";
 import ProjectGallery from "@/components/projects/ProjectGallery";
@@ -27,7 +24,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  const project = await client.fetch(projectQuery, { slug });
+  const project = (await getProjects()).find((item) => item.slug.current === slug);
 
   if (!project) {
     return {
@@ -41,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: project.title,
       description: `Explore ${project.title} by Favouritech Auto Concepts.`,
-      images: [urlFor(project.coverImage).url()],
+      images: [project.coverImage.url],
     },
   };
 }
@@ -53,9 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectDetailsPage({ params }: Props) {
   const { slug } = await params;
 
-  const project = await client.fetch(projectQuery, {
-    slug,
-  });
+  const project = (await getProjects()).find((item) => item.slug.current === slug);
 
   if (!project) {
     return (
@@ -80,7 +75,7 @@ export default async function ProjectDetailsPage({ params }: Props) {
 
           <div className="relative h-[550px] overflow-hidden rounded-[15px]">
             <Image
-              src={urlFor(project.coverImage).url()}
+              src={project.coverImage.url}
               alt={project.title}
               fill
               priority
@@ -121,7 +116,9 @@ export default async function ProjectDetailsPage({ params }: Props) {
               </div>
 
               <p className="mt-3 text-lg">
-                {new Date(project.completedAt).toLocaleDateString()}
+                {project.completedAt
+                  ? new Date(project.completedAt).toLocaleDateString()
+                  : "Not specified"}
               </p>
             </div>
           </section>
@@ -186,3 +183,5 @@ export default async function ProjectDetailsPage({ params }: Props) {
     </>
   );
 }
+
+export const revalidate = 60;

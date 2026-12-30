@@ -8,6 +8,7 @@ import Stats from "@/components/about/Stats";
 import Team from "@/components/about/Team";
 import Testimonials from "@/components/home/Testimonials";
 import CTA from "@/components/about/CTA";
+import { getTestimonials } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -45,7 +46,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const testimonials = await getTestimonials();
+
   return (
     <main>
       <AboutHero />
@@ -54,8 +57,9 @@ export default function AboutPage() {
       <OurServices />
       <Stats />
       <Team />
-      <Testimonials />
+      <Testimonials testimonials={testimonials} />
       <CTA />
     </main>
   );
 }
+export const revalidate = 60;

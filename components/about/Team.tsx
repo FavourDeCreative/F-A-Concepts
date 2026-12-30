@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap from "@/lib/gsap";
 
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
@@ -34,18 +34,28 @@ export default function Team() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".team-title", {
+      gsap.from('[data-about-gsap="team-title"]', {
         y: 40,
         opacity: 0,
         duration: 1,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".team-card", {
+      gsap.from('[data-about-gsap="team-card"]', {
         y: 50,
         opacity: 0,
         duration: 0.8,
         stagger: 0.15,
         delay: 0.2,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
     }, sectionRef);
 
@@ -62,7 +72,10 @@ export default function Team() {
             OUR TEAM
           </span>
 
-          <h2 className="team-title mt-6 text-4xl font-bold md:text-5xl">
+          <h2
+            data-about-gsap="team-title"
+            className="mt-6 text-4xl font-bold md:text-5xl"
+          >
             Meet The Experts
             <br />
             Behind Favouritech Auto Concepts
@@ -79,51 +92,47 @@ export default function Team() {
 
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
           {team.map((member, index) => (
-            <div
-              key={index}
-              className="team-card group overflow-hidden rounded-[25px] border transition duration-300 hover:-translate-y-3"
-            >
-              {/* Image */}
+            <div key={index} data-about-gsap="team-card">
+              <div className="group h-full overflow-hidden rounded-[25px] border transition duration-300 hover:-translate-y-3">
+                {/* Image */}
+                <div className="relative h-96 overflow-hidden">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover transition duration-700 group-hover:scale-110"
+                  />
+                </div>
 
-              <div className="relative h-96 overflow-hidden">
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  className="object-cover transition duration-700 group-hover:scale-110"
-                />
-              </div>
+                {/* Content */}
+                <div className="p-8">
+                  <h3 className="text-2xl font-semibold">{member.name}</h3>
 
-              {/* Content */}
+                  <p className="mt-2 opacity-70">{member.role}</p>
 
-              <div className="p-8">
-                <h3 className="text-2xl font-semibold">{member.name}</h3>
+                  {/* Socials */}
+                  <div className="mt-6 flex gap-4">
+                    <a
+                      href="#"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:bg-red-700 hover:text-white"
+                    >
+                      <FaFacebookF />
+                    </a>
 
-                <p className="mt-2 opacity-70">{member.role}</p>
+                    <a
+                      href="#"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:bg-red-700 hover:text-white"
+                    >
+                      <FaInstagram />
+                    </a>
 
-                {/* Socials */}
-
-                <div className="mt-6 flex gap-4">
-                  <a
-                    href="#"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:bg-red-700 hover:text-white"
-                  >
-                    <FaFacebookF />
-                  </a>
-
-                  <a
-                    href="#"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:bg-red-700 hover:text-white"
-                  >
-                    <FaInstagram />
-                  </a>
-
-                  <a
-                    href="#"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:bg-red-700 hover:text-white"
-                  >
-                    <FaLinkedinIn />
-                  </a>
+                    <a
+                      href="#"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border transition hover:bg-red-700 hover:text-white"
+                    >
+                      <FaLinkedinIn />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

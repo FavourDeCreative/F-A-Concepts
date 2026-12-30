@@ -17,3 +17,5 @@ export default function ContactPage() {
     </main>
   );
 }
+
+export const revalidate = 60;

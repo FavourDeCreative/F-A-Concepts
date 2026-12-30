@@ -1,12 +1,9 @@
+import { getServices } from "@/lib/content";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { FaCheckCircle } from "react-icons/fa";
-
-import { client } from "@/lib/sanity.client";
-import { serviceQuery } from "@/lib/qurries";
-import { urlFor } from "@/lib/sanity.image";
 
 import ServiceBreadcrumb from "@/components/services/ServiceBreadcrumb";
 import ServiceProjects from "@/components/services/serviceProjects";
@@ -22,7 +19,13 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  const service = await client.fetch(serviceQuery, { slug });
+  const service = (await getServices()).find((item) => item.slug.current === slug);
+
+  if (!service) {
+    return {
+      title: "Service Not Found | Favouritech Auto Concepts",
+    };
+  }
 
   return {
     title: `${service.title} | Favouritech Auto Concepts`,
@@ -33,9 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
 
-  const service = await client.fetch(serviceQuery, {
-    slug,
-  });
+  const service = (await getServices()).find((item) => item.slug.current === slug);
 
   if (!service) {
     return (
@@ -53,7 +54,7 @@ export default async function ServicePage({ params }: Props) {
 
           <div className="relative h-[500px] overflow-hidden rounded-[20px]">
             <Image
-              src={urlFor(service.coverImage).url()}
+              src={service.coverImage.url}
               alt={service.title}
               fill
               priority
@@ -131,3 +132,5 @@ export default async function ServicePage({ params }: Props) {
     </>
   );
 }
+
+export const revalidate = 60;

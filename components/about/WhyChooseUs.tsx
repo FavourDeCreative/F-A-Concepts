@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap from "@/lib/gsap";
 
 import {
   FaUserCog,
@@ -56,18 +56,28 @@ export default function WhyChooseUs() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".choose-title", {
+      gsap.from('[data-about-gsap="choose-title"]', {
         y: 40,
         opacity: 0,
         duration: 1,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".choose-card", {
+      gsap.from('[data-about-gsap="choose-card"]', {
         y: 60,
         opacity: 0,
         duration: 0.8,
         stagger: 0.15,
         delay: 0.3,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
     }, sectionRef);
 
@@ -84,7 +94,10 @@ export default function WhyChooseUs() {
             WHY CHOOSE US
           </span>
 
-          <h2 className="choose-title mt-6 text-4xl font-bold md:text-5xl">
+          <h2
+            data-about-gsap="choose-title"
+            className="mt-6 text-4xl font-bold md:text-5xl"
+          >
             Why Drivers Trust
             <br />
             Favouritech Auto Concepts
@@ -100,17 +113,18 @@ export default function WhyChooseUs() {
 
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {reasons.map((reason, index) => (
-            <div
-              key={index}
-              className="choose-card group rounded-[25px] border p-8 transition-all duration-300 hover:-translate-y-3 hover:border-red-700"
-            >
-              <div className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-red-700 text-white transition duration-300 group-hover:scale-110">
-                {reason.icon}
+            <div key={index} data-about-gsap="choose-card">
+              <div className="group h-full rounded-[25px] border p-8 transition-all duration-300 hover:-translate-y-3 hover:border-red-700">
+                <div className="mb-8 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-red-700 text-white transition duration-300 group-hover:scale-110">
+                  {reason.icon}
+                </div>
+
+                <h3 className="text-2xl font-semibold">{reason.title}</h3>
+
+                <p className="mt-5 leading-8 opacity-80">
+                  {reason.description}
+                </p>
               </div>
-
-              <h3 className="text-2xl font-semibold">{reason.title}</h3>
-
-              <p className="mt-5 leading-8 opacity-80">{reason.description}</p>
             </div>
           ))}
         </div>

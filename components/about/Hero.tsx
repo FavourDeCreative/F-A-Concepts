@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import gsap from "gsap";
+import gsap from "@/lib/gsap";
 
 import { FaArrowRight, FaPhoneAlt } from "react-icons/fa";
 
@@ -12,31 +12,51 @@ export default function AboutHero() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".hero-subtitle", {
+      gsap.from('[data-about-gsap="hero-subtitle"]', {
         y: 20,
         opacity: 0,
         duration: 0.8,
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".hero-title", {
+      gsap.from('[data-about-gsap="hero-title"]', {
         y: 60,
         opacity: 0,
         duration: 1,
         delay: 0.2,
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".hero-text", {
+      gsap.from('[data-about-gsap="hero-text"]', {
         y: 40,
         opacity: 0,
         duration: 1,
         delay: 0.4,
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".hero-buttons", {
+      gsap.from('[data-about-gsap="hero-buttons"]', {
         y: 30,
         opacity: 0,
         duration: 1,
         delay: 0.6,
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
     }, heroRef);
 
@@ -65,17 +85,26 @@ export default function AboutHero() {
       {/* Content */}
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <span className="hero-subtitle inline-flex rounded-full border border-white/30 px-5 py-2 text-sm font-semibold text-white backdrop-blur-md">
+        <span
+          data-about-gsap="hero-subtitle"
+          className="inline-flex rounded-full border border-white/30 px-5 py-2 text-sm font-semibold text-white backdrop-blur-md"
+        >
           ABOUT FAVOURITECH AUTO CONCEPTS
         </span>
 
-        <h1 className="hero-title mt-8 max-w-4xl text-5xl font-bold leading-tight text-white md:text-7xl">
+        <h1
+          data-about-gsap="hero-title"
+          className="mt-8 max-w-4xl text-5xl font-bold leading-tight text-white md:text-7xl"
+        >
           Driving Innovation.
           <br />
           Delivering Excellence.
         </h1>
 
-        <p className="hero-text mt-8 max-w-3xl text-lg leading-8 text-gray-300 md:text-xl">
+        <p
+          data-about-gsap="hero-text"
+          className="mt-8 max-w-3xl text-lg leading-8 text-gray-300 md:text-xl"
+        >
           Favouritech Auto Concepts specializes in premium automotive
           diagnostics, repairs, infotainment installations, electrical
           solutions, detailing, tinting, and vehicle upgrades. We combine modern
@@ -83,7 +112,10 @@ export default function AboutHero() {
           exceptional experience.
         </p>
 
-        <div className="hero-buttons mt-12 flex flex-wrap gap-5">
+        <div
+          data-about-gsap="hero-buttons"
+          className="mt-12 flex flex-wrap gap-5"
+        >
           <Link
             href="/services"
             className="flex items-center gap-3 rounded-full bg-red-700 px-8 py-4 font-semibold text-white transition duration-300 hover:scale-105"

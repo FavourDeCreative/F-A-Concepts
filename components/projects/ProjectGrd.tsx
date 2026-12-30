@@ -1,15 +1,10 @@
+import { getProjects } from "@/lib/content";
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 
-import { client } from "@/lib/sanity.client";
-import { urlFor } from "@/lib/sanity.image";
-import { projectsQuery } from "@/lib/qurries"; // Change this to match your actual filename
-
 export default async function ProjectsGrid() {
-  const projects = await client.fetch(projectsQuery);
-
-  console.log(projects);
+  const projects = await getProjects();
 
   return (
     <section className="w-full px-6 py-24">
@@ -31,14 +26,14 @@ export default async function ProjectsGrid() {
             <h3 className="text-2xl font-semibold">No Projects Yet</h3>
 
             <p className="mt-3 opacity-70">
-              Publish a project in Sanity Studio and it will appear here.
+              Published projects will appear here.
             </p>
           </div>
         )}
 
         {/* Grid */}
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project: any) => (
+          {projects.map((project) => (
             <article
               key={project._id}
               className="group overflow-hidden rounded-3xl border bg-white/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-2"
@@ -46,7 +41,7 @@ export default async function ProjectsGrid() {
               {/* Image */}
               <div className="relative h-72 overflow-hidden">
                 <Image
-                  src={urlFor(project.coverImage).url()}
+                  src={project.coverImage.url}
                   alt={project.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-110"

@@ -51,3 +51,4 @@ export default function ServicesPage() {
     </main>
   );
 }
+export const revalidate = 60;

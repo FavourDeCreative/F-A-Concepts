@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import gsap from "@/lib/gsap";
 import { FaCarSide, FaUsers, FaTools, FaAward } from "react-icons/fa";
 
 const stats = [
@@ -36,21 +36,34 @@ export default function Stats() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".stats-title", {
+      gsap.from('[data-about-gsap="stats-title"]', {
         y: 40,
         opacity: 0,
         duration: 1,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      gsap.from(".stat-card", {
+      gsap.from('[data-about-gsap="stat-card"]', {
         y: 50,
         opacity: 0,
         duration: 0.8,
         stagger: 0.15,
         delay: 0.2,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
       });
 
-      const counters = document.querySelectorAll(".counter");
+      const counters =
+        sectionRef.current?.querySelectorAll<HTMLElement>(
+          '[data-about-gsap="counter"]',
+        ) ?? [];
 
       counters.forEach((counter) => {
         const target = Number(counter.getAttribute("data-target"));
@@ -66,6 +79,7 @@ export default function Stats() {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 80%",
+              once: true,
             },
           },
         );
@@ -85,7 +99,10 @@ export default function Stats() {
             OUR ACHIEVEMENTS
           </span>
 
-          <h2 className="stats-title mt-6 text-4xl font-bold md:text-5xl">
+          <h2
+            data-about-gsap="stats-title"
+            className="mt-6 text-4xl font-bold md:text-5xl"
+          >
             Trusted By Hundreds
             <br />
             Of Vehicle Owners
@@ -102,22 +119,24 @@ export default function Stats() {
 
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="stat-card rounded-[25px] border p-10 text-center transition duration-300 hover:-translate-y-2"
-            >
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-700 text-white">
-                {stat.icon}
+            <div key={index} data-about-gsap="stat-card">
+              <div className="h-full rounded-[25px] border p-10 text-center transition duration-300 hover:-translate-y-2">
+                <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-700 text-white">
+                  {stat.icon}
+                </div>
+
+                <h3 className="text-5xl font-bold">
+                  <span
+                    data-about-gsap="counter"
+                    data-target={stat.number}
+                  >
+                    0
+                  </span>
+                  {stat.suffix}
+                </h3>
+
+                <p className="mt-4 text-lg opacity-80">{stat.label}</p>
               </div>
-
-              <h3 className="text-5xl font-bold">
-                <span className="counter" data-target={stat.number}>
-                  0
-                </span>
-                {stat.suffix}
-              </h3>
-
-              <p className="mt-4 text-lg opacity-80">{stat.label}</p>
             </div>
           ))}
         </div>

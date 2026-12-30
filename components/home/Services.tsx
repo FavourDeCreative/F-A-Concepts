@@ -3,20 +3,16 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import Link from "next/link";
+import type { Service } from "@/lib/content";
 
-const services = [
-  { title: "Auto Repairs", image: "/services/repair.jpg" },
-  { title: "Infotainment Installation", image: "/services/infotainment.jpg" },
-  { title: "Vehicle Upgrades", image: "/services/upgrade.jpg" },
-  { title: "Car Tinting", image: "/services/tint.jpg" },
-  { title: "Diagnostics", image: "/services/diagnostics.jpg" },
-  { title: "Car Detailing", image: "/services/detailing.jpg" },
-];
+interface ServicesProps {
+  services: Service[];
+}
 
 // Triple the list so there's always content on both sides
-const loopedServices = [...services, ...services, ...services];
-
-export default function Services() {
+export default function Services({ services }: ServicesProps) {
+  const loopedServices = [...services, ...services, ...services];
   const sectionRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
@@ -139,24 +135,31 @@ export default function Services() {
           ref={scrollRef}
           className="flex gap-6 overflow-x-auto px-10 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {loopedServices.map((service, index) => (
-            <div
-              key={index}
-              className="service-card min-w-[280px] md:min-w-[340px] rounded-2xl border bg-white/5 backdrop-blur-md overflow-hidden flex-shrink-0 gd"
-            >
-              <div className="h-48 w-full overflow-hidden">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
+          {loopedServices.length === 0 ? (
+            <p className="w-full py-12 text-center opacity-70">
+              Services will appear here soon.
+            </p>
+          ) : (
+            loopedServices.map((service, index) => (
+              <Link
+                key={`${service._id}-${index}`}
+                href={`/services/${service.slug.current}`}
+                className="service-card min-w-[280px] overflow-hidden rounded-2xl border bg-white/5 backdrop-blur-md flex-shrink-0 gd md:min-w-[340px]"
+              >
+                <div className="h-48 w-full overflow-hidden">
+                  <img
+                    src={service.coverImage.url}
+                    alt={service.title}
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
 
-              <div className="p-5">
-                <h3 className="text-lg font-semibold">{service.title}</h3>
-              </div>
-            </div>
-          ))}
+                <div className="p-5">
+                  <h3 className="text-lg font-semibold">{service.title}</h3>
+                </div>
+              </Link>
+            ))
+          )}
         </div>
 
         {/* Fade edges */}

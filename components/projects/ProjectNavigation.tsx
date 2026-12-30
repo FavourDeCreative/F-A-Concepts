@@ -1,15 +1,15 @@
+import { getProjects } from "@/lib/content";
 import Link from "next/link";
-import { client } from "@/lib/sanity.client";
-import { previousProjectQuery, nextProjectQuery } from "@/lib/qurries";
 
 interface Props {
   completedAt: string;
 }
 
 export default async function ProjectNavigation({ completedAt }: Props) {
-  const previous = await client.fetch(previousProjectQuery, { completedAt });
+  const projects = await getProjects();
+  const previous = projects.find((p) => p.completedAt < completedAt);
 
-  const next = await client.fetch(nextProjectQuery, { completedAt });
+  const next = [...projects].reverse().find((p) => p.completedAt > completedAt);
 
   return (
     <section className="mt-24 flex flex-col gap-8 border-t pt-10 md:flex-row md:justify-between">
