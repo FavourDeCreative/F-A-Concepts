@@ -1,4 +1,3 @@
-
 import "server-only";
 import { adminDb } from "./firebase-admin";
 import { getImageUrl } from "./images";
@@ -16,25 +15,21 @@ export interface Product {
 }
 
 export async function getProducts(): Promise<Product[]> {
-  const snapshot = await adminDb
-    .collection("products")
-    .where("isActive", "==", true)
-    .get();
+  const snapshot = await adminDb.collection("products").where("published", "==", true).get();
 
   return snapshot.docs.map((document) => {
     const data = document.data();
 
     return {
       id: document.id,
-      name: typeof data.name === "string" ? data.name : "",
-      slug: typeof data.slug === "string" ? data.slug : "",
-      category: typeof data.category === "string" ? data.category : "",
-      price: typeof data.price === "number" ? data.price : 0,
-      stock: typeof data.stock === "number" ? data.stock : 0,
-      description:
-        typeof data.description === "string" ? data.description : "",
-      imageUrl: getImageUrl(data.imageUrl ?? data.image),
-      isActive: data.isActive === true,
+      name: data.name ?? "",
+      slug: data.slug ?? "",
+      category: data.category ?? "",
+      price: data.price ?? 0,
+      stock: data.stock ?? 0,
+      description: data.description ?? "",
+      imageUrl: getImageUrl(data.images?.[0]),
+      isActive: true,
     };
   });
 }

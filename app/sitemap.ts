@@ -2,7 +2,7 @@ import { getServices, getProjects } from "@/lib/content";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/posts";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.faconcepts.com.ng";
