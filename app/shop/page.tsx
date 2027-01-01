@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -58,7 +57,6 @@ export default function ShopPage() {
 
   return (
     <main className="min-h-screen bg-black text-white">
-
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-zinc-800 bg-zinc-950 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-7xl">
@@ -69,14 +67,12 @@ export default function ShopPage() {
 
           <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-4xl md:text-7xl">
             Everything Your
-            <span className="block text-red-500">
-              Vehicle Needs.
-            </span>
+            <span className="block text-red-500">Vehicle Needs.</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-gray-400 md:text-lg">
-            Discover quality automotive accessories, infotainment
-            systems, lighting solutions and essential vehicle products.
+            Discover quality automotive accessories, infotainment systems,
+            lighting solutions and essential vehicle products.
           </p>
 
           <a
@@ -93,7 +89,6 @@ export default function ShopPage() {
 
       {/* PRODUCTS */}
       <section id="products" className="mx-auto max-w-7xl px-6 py-20">
-
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-red-500">
@@ -185,9 +180,7 @@ export default function ShopPage() {
                       {product.category}
                     </p>
 
-                    <h3 className="mt-3 text-xl font-bold">
-                      {product.name}
-                    </h3>
+                    <h3 className="mt-3 text-xl font-bold">{product.name}</h3>
 
                     <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-gray-400">
                       {product.description}
@@ -212,13 +205,27 @@ export default function ShopPage() {
                       </span>
                     </div>
 
-                    <button
-                      disabled={product.stock <= 0}
-                      className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#b0060d] px-5 py-4 font-semibold transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <FaShoppingCart />
-                      View Product
-                    </button>
+                    {product.stock > 0 ? (
+                      <a
+                        href={`https://wa.me/2349112718068?text=${encodeURIComponent(
+                          `Hello FAC, I'm interested in ${product.name} (${formatPrice(product.price)}). Is it available?`,
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#b0060d] px-5 py-4 font-semibold transition hover:bg-red-700"
+                      >
+                        <FaShoppingCart />
+                        Order on WhatsApp
+                      </a>
+                    ) : (
+                      <button
+                        disabled
+                        className="mt-6 flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-full bg-[#b0060d] px-5 py-4 font-semibold opacity-40"
+                      >
+                        <FaShoppingCart />
+                        Out of Stock
+                      </button>
+                    )}
                   </div>
                 </article>
               ))}
@@ -229,9 +236,7 @@ export default function ShopPage() {
 
       {/* FOOTER CTA */}
       <section className="border-t border-zinc-800 bg-zinc-950 px-6 py-16 text-center">
-        <h2 className="text-3xl font-bold">
-          Need Help Choosing a Product?
-        </h2>
+        <h2 className="text-3xl font-bold">Need Help Choosing a Product?</h2>
 
         <p className="mx-auto mt-4 max-w-xl text-gray-400">
           Contact our team for assistance finding the right automotive
@@ -246,7 +251,6 @@ export default function ShopPage() {
           <FaArrowRight />
         </Link>
       </section>
-
     </main>
   );
 }
