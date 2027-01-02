@@ -214,11 +214,11 @@ export default function Navbar() {
           ))}
 
           <Link
-            href="/contact"
+            href="/shop"
             onClick={() => setIsOpen(false)}
             className="mt-4 rounded-full border border-white text-white px-6 py-3 text-center font-semibold hover:bg-white hover:text-black transition-colors duration-200"
           >
-            Get Info
+           Shop Now !
           </Link>
         </div>
       </div>
