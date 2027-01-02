@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProducts } from "@/lib/products";
+import ProductGallery from "@/components/shop/ProductGallery";
 
 export const revalidate = 60;
 
@@ -44,9 +45,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main className="mx-auto grid max-w-6xl gap-10 px-6 py-32 md:grid-cols-2">
-      {product.imageUrl && (
-        <img src={product.imageUrl} alt={product.name} className="w-full rounded-2xl" />
-      )}
+            <ProductGallery images={product.images} name={product.name} />
 
       <div className="flex flex-col gap-5">
         <Link href="/shop" className="w-fit underline">
