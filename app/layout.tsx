@@ -171,10 +171,10 @@ export default function RootLayout({
         {/* =====================================================
             PROFITABLE RATE CPM - SCRIPT 1
         ====================================================== */}
-        <Script
+      {/*  <Script
           src="https://pl31369330.profitableratecpmnetwork.com/55/bb/46/55bb46223c35d65b9d508b7b718e21b9.js"
           strategy="afterInteractive"
-        />
+        /> */}
 
         {/* =====================================================
             PROFITABLE RATE CPM - SCRIPT 2
