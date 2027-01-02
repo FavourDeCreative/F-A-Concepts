@@ -58,7 +58,7 @@ export default function ShopPage() {
   return (
     <main className="min-h-screen bg-black text-white">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-zinc-800 bg-zinc-950 px-4 py-10 md:px-6 md:py-14">
+            <section className="relative overflow-hidden border-b border-zinc-800 bg-zinc-950 px-4 pb-10 pt-28 md:px-6 md:pb-14 md:pt-36">
         <div className="mx-auto max-w-7xl">
           <h1 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl md:text-5xl">
             Everything Your
